@@ -1,0 +1,6 @@
+# Sanitized structural excerpt - firmware 3.0.0.4_388_34098-g9b0c9ae
+ddns_token: auth_string= cusid=[REDACTED] userticket=[REDACTED] devicemd5mac=[REDACTED] sid=[REDACTED]
+ddns_token: response= ddnstoken=[REDACTED] expiretime=[REDACTED]
+inadyn[PID]: In-a-dyn version 2.8.1 -- Dynamic DNS update client.
+inadyn[PID]: alias address=<198.51.100.10>
+inadyn[PID]: [response_update]HTTP/1.1 200 OK
