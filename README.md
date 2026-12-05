@@ -49,3 +49,7 @@ sha256sum -c release/PACKAGE-SHA256SUMS.txt
 Muhammad YasiN (2026). *Plaintext DDNS-Related Values in ASUSWRT Syslog Output on ASUS RT-AX59U*. Independent Security Research Note, `INDEPENDENT-RESEARCH-NOTE-2026-1205-ASUS-RTAX59U-DDNS-LOGGING`, v1.0.0.
 
 DOI: _to be added after Zenodo archiving_
+##
+python3 verification/verify_harness.py
+python3 -m unittest discover -s verification -p "test_harness.py"
+sha256sum -c release/PACKAGE-SHA256SUMS.txt
