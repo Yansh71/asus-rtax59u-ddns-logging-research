@@ -1,0 +1,37 @@
+Plaintext DDNS-Related Values in ASUSWRT Syslog Output on ASUS RT-AX59U
+Author: Muhammad YasiN, Chittagong, Bangladesh
+Note ID: INDEPENDENT-RESEARCH-NOTE-2026-1205-ASUS-RTAX59U-DDNS-LOGGING
+Version: 1.0.0 | Date: December 5, 2026
+License: CC BY 4.0
+Status: Researcher-observed; vendor non-reproduction reported. Not an ASUS advisory.
+1. Summary
+On an ASUS RT-AX59U, the ASUSWRT ddns_token component wrote DDNS-related values to syslog in plaintext on firmware 3.0.0.4_388_34013-g5cd9f51 and 3.0.0.4_388_34098-g9b0c9ae. On 34013, inadyn 2.8.1 also logged a full HTTP GET request including an Authorization: Basic header. On 34098 the inadyn request block was not seen in the available capture, but ddns_token output persisted. Weakness class: CWE-532.
+Firmware 3.0.0.4.388_34157 was not tested and is unverified. Remote exploitation and DDNS record modification were not demonstrated.
+2. Scope and limitations
+One researcher-controlled device; observational syslog analysis only.
+No binary diffing, source review, live API replay, or record-modification test.
+ASUS PSIRT reported on 2026-11-06 that it could not reproduce the findings.
+No CVE, vendor advisory, or vendor confirmation is claimed.
+3. Observed behavior
+Values observed in ddns_token output on both builds: cusid, userticket, devicemd5mac, ddnstoken, plus response and expiry data. On 34013 devicemac and the inadyn request with Basic header were also observed. See evidence/ for redacted structural excerpts.
+4. Credential material
+The Basic header was consistent with a hardware-derived DDNS credential pair (router MAC and an MD5-derived secret), not an ASUS account or router administrator password. This matches the public ASUSWRT-Merlin DDNS sample scripts. No evidence that account or admin passwords were exposed.
+5. Token lifetime
+The observed ddnstoken lifetime was 10 hours (36,000 s) on both builds. Local time was UTC+6.
+6. Attack-path assessment
+Reading syslog on stock ASUSWRT normally requires administrator access. Realistic paths: admin credentials or an unlocked session, a shared/exported log, or a separate chain (for example authenticated XSS/CSRF or auth bypass). The inadyn template used HTTP/1.0; if plain HTTP was used, an on-path WAN observer could see the same parameters in transit. Neither point was tested.
+7. Conditional severity (CVSS v3.1)
+A higher score requires proof that leaked values allow remote DDNS record changes (integrity impact); that was not shown.
+8. Firmware status
+9. Mitigations
+Disable WAN administration unless required.
+Restrict admin access to the LAN; use strong unique admin credentials.
+Do not export or share raw logs; redact before sharing.
+Rotate ASUS account credentials and refresh DDNS registration if exposure is suspected.
+10. Reproduction
+See docs/REPRODUCTION-GUIDE.md. Test only on hardware and DDNS names you own.
+11. Disclosure
+See DISCLOSURE.md.
+12. License and attribution
+Copyright (c) 2026 Muhammad YasiN. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Suggested citation: Muhammad YasiN (2026). Plaintext DDNS-Related Values in ASUSWRT Syslog Output on ASUS RT-AX59U. Independent Security Research Note, INDEPENDENT-RESEARCH-NOTE-2026-1205-ASUS-RTAX59U-DDNS-LOGGING, v1.0.0.
